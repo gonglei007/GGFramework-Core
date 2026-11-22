@@ -12,7 +12,7 @@ GGFramework 的共享基础库，以独立 UPM 包维护单例、协程与任务
 
 ## 模块关系
 
-Core 是五个 Unity 工程共同引用的基础层。各工程按自己的 manifest 固定版本；当前稳定发布为 **v0.3.0**，Demo 使用该版本，其他模块的实际锁定版本见对应模块的 README。模块业务代码和第三方适配实现由各自仓库维护。
+Core 是五个 Unity 工程共同引用的基础层。各工程按自己的 manifest 固定版本；当前稳定发布为 **v0.3.0**，Demo 体验使用预览标签 **v0.4.0-preview.1**，其他模块的实际锁定版本见对应模块的 README。模块业务代码和第三方适配实现由各自仓库维护。
 
 完整依赖图、工程锁定版本和源码副本边界由[架构文档中心](https://github.com/gonglei007/GGFramework-Docs#模块关系)统一维护。
 
@@ -84,7 +84,7 @@ public sealed class CoreHello : MonoBehaviour
 | `FormatUtil` | `Runtime/FormatUtil.cs` | 通用格式化/编码纯函数：`DataSize`（字节→"1.5 MB"）、`UnixTimestampMs`、`Md5Hex`（小写 32 位十六进制） |
 | `NetUtil` | `Runtime/NetUtil.cs` | 通用网络纯函数：`HostFromUrl`、`ResolveHostAddress`（带超时的同步 DNS）、`Sign`（查询参数按 key 排序后 MD5 签名）；已剔除原版的 MonoBehaviour 基类、SimpleJson 依赖与业务/编辑器专属方法 |
 
-> v0.3.0 新增上述基础设施，并包含下文的任务系统兼容性修复，保留既有公开 API。已发布固定标签 `v0.3.0`；Demo 通过该标签接入，锁定旧版本的其他消费方不受影响。完整变更见 [CHANGELOG](CHANGELOG.md)。
+> v0.3.0 新增上述基础设施，并包含下文的任务系统兼容性修复，保留既有公开 API。已发布稳定标签 `v0.3.0`；Demo 体验现固定到 `v0.4.0-preview.1`，锁定旧版本的其他消费方不受影响。完整变更见 [CHANGELOG](CHANGELOG.md)。
 
 ## 目录结构
 
@@ -128,7 +128,7 @@ GGFramework-Core/            (仓库根即包根)
 
 本包为**独立仓库**（`GGFramework-Core`），仓库根即 UPM 包根，与任何消费方工程解耦，是纯加法、可逆的"安全基础层"。
 
-消费方经 UPM git URL 引用（仓库根即包根，无需 `?path=`）。Demo 固定使用已发布的 **v0.3.0**；开发者只需安装 Git 并克隆 Demo，Unity Package Manager 会自动获取 Core，无需同级检出本仓库。其他模块维持各自 manifest 中的版本声明。
+消费方经 UPM git URL 引用（仓库根即包根，无需 `?path=`）。Demo 固定使用已发布的预览标签 **v0.4.0-preview.1**；开发者只需安装 Git 并克隆 Demo，Unity Package Manager 会自动获取 Core，无需同级检出本仓库。其他模块维持各自 manifest 中的版本声明。
 
 ```json
 "com.gonglei.ggframework.core": "https://github.com/gonglei007/GGFramework-Core.git#v0.3.0"
@@ -147,9 +147,9 @@ GGFramework-Core/            (仓库根即包根)
 }
 ```
 
-随后在 Test Runner 窗口或用命令行 `-runTests -testPlatform EditMode` 运行包测试。固定 `v0.3.0` 包有 66 个测试；本地 `0.4.0-preview.1` 在此基础上增加 38 个资源契约用例。测试预览源码时必须切换到本地路径或包含预览修改的完整 Git 提交，不能用稳定标签的结果代替。
+随后在 Test Runner 窗口或用命令行 `-runTests -testPlatform EditMode` 运行包测试。固定 `v0.3.0` 包有 66 个测试；`v0.4.0-preview.1` 共 104 个，包含 38 个资源契约用例。测试预览包时固定下方标签，不能用稳定标签的结果代替。
 
-Demo 已启用 `testables`，可直接用它运行固定版本的包测试。需要修改 Core 源码时，开发者可以自行将依赖临时改为本地路径；对于 `GGFramework/<消费仓库>/<Unity工程>/Packages/manifest.json` 的同级仓库布局，该路径为 `file:../../../GGFramework-Core`（Unity 从 `Packages` 目录解析），默认发布配置不使用本地路径。
+Demo 已启用 `testables`，可直接用它运行固定预览版本的包测试。需要修改 Core 源码时，开发者可以自行将依赖临时改为本地路径；对于 `GGFramework/<消费仓库>/<Unity工程>/Packages/manifest.json` 的同级仓库布局，该路径为 `file:../../../GGFramework-Core`（Unity 从 `Packages` 目录解析），默认发布配置不使用本地路径。
 
 资源缓存 / 队列也提供不依赖 Unity 的独立入口，需要 .NET 10 SDK。在 Core 仓库根目录运行：
 
@@ -171,10 +171,16 @@ dotnet run --project "Tests~/ResourceContracts/ResourceContracts.csproj" --confi
 
 缓存保护是整个使用范围的布尔标记，不是多消费者引用计数；队列取消只使租约失效，宿主还需终止 I/O 并释放过时结果。释放回调和请求工厂的重入有明确限制。完整 API、生命周期顺序与可运行示例见[资源管理接入文档](Documentation~/resource-management.md)。
 
-稳定发布仍为 `v0.3.0`；预览代码进入 `main` 不等于发布版本标签。采用项目须固定完整来源和包摘要，不能把预览版号当作验证结果。版本范围见 [CHANGELOG](CHANGELOG.md)，实际环境与结果见[预览版验证记录](Documentation~/preview-0.4.0-validation.md)。
+预览能力接入方式（稳定 API 的上方示例仍固定到 v0.3.0）：
+
+```json
+"com.gonglei.ggframework.core": "https://github.com/gonglei007/GGFramework-Core.git#v0.4.0-preview.1"
+```
+
+稳定发布仍为 `v0.3.0`；已发布带注释预览标签 [`v0.4.0-preview.1`](https://github.com/gonglei007/GGFramework-Core/tree/v0.4.0-preview.1)。Demo 的资源预算 / 请求队列页展示范围保护、LRU、同键去重、FIFO 准入与取消后迟到结果隔离。采用项目须固定标签并记录锁文件中的提交 SHA，不能把预览版号当作验证结果。版本范围见 [CHANGELOG](CHANGELOG.md)，实际环境与结果见[预览版验证记录](Documentation~/preview-0.4.0-validation.md)。
 
 ## 自动化 Unity 回归与 CI
 
-本仓契约：[ci/unity-regression.json](ci/unity-regression.json)。预览版 Unity EditMode 至少 104 项；自动生成包外的独立宿主。Demo 仍使用其固定的稳定 Core，不随 CI 工具升级。
+本仓契约：[ci/unity-regression.json](ci/unity-regression.json)。预览版 Unity EditMode 至少 104 项；自动生成包外的独立宿主。Demo 使用其 manifest 固定的 Core 预览标签，不随 CI 工具升级。
 
 共享执行器按 [Demo `6fba3a3`](https://github.com/gonglei007/GGFramework-Demo/tree/6fba3a32aae1951df8dd034dd15f36a36ab25895/tools/ci) 固定复用，保持本模块运行时依赖不变。[本地命令、一次性 Windows runner、触发规则、artifact 与边界](https://github.com/gonglei007/GGFramework-Demo/blob/6fba3a32aae1951df8dd034dd15f36a36ab25895/tools/ci/README.md)统一维护。分支 push 会排队真实 Unity job，PR 托管契约检查不能代替 Unity；没有 runner 时不会计为 Unity 通过。每轮结束后注销 runner，不安装服务、不上传 Unity 授权。
