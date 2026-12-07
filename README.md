@@ -18,6 +18,12 @@ Core 是五个 Unity 工程共同引用的基础层。各工程按自己的 mani
 
 ## 快速开始
 
+| 要体验的功能 | 版本 | 下一步 |
+| --- | --- | --- |
+| 事件总线、对象池、状态机、协程与主线程派发 | 稳定版 `v0.3.0` | 按下方示例发布一个事件，在 Console 查看结果。 |
+| 缓存、请求队列与代次令牌 | Demo 固定的 `v0.4.0-preview.2` | [缓存与队列 API](Documentation~/resource-management.md) · [代次令牌 API](Documentation~/generation-token.md) · [运行测试](#运行测试) |
+| 音频声部与存档文件 | 可选 UPM 子包 | [Audio 安装与测试](Optional~/Audio/README.md) · [Persistence 安装与测试](Optional~/Persistence/README.md) · [Demo 操作](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/optional-core-showcase.md) |
+
 1. 安装 Git，并确保 Unity Hub 启动的编辑器能找到 Git。Core 包声明最低 Unity **2021.3**，统一体验工程使用 **6000.3.13f1**。
 2. 将下列依赖条目合并到现有 Unity 工程的 `Packages/manifest.json`，等待 Package Manager 完成解析：
 
@@ -185,7 +191,7 @@ dotnet run --project "Tests~/ResourceContracts/ResourceContracts.csproj" --confi
 
 ## 自动化 Unity 回归与 CI
 
-本仓契约：[ci/unity-regression.json](ci/unity-regression.json)。预览版 Unity EditMode 至少 104 项；自动生成包外的独立宿主。Demo 使用其 manifest 固定的 Core 预览标签，不随 CI 工具升级。
+Unity 回归在包外生成独立宿主，测试门槛以本仓[回归契约](ci/unity-regression.json)为准。Demo 测试使用其 [manifest](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Packages/manifest.json) 固定的 Core 预览标签。
 
 共享执行器按 [Demo `6fba3a3`](https://github.com/gonglei007/GGFramework-Demo/tree/6fba3a32aae1951df8dd034dd15f36a36ab25895/tools/ci) 固定复用，保持本模块运行时依赖不变。[本地命令、一次性 Windows runner、触发规则、artifact 与边界](https://github.com/gonglei007/GGFramework-Demo/blob/6fba3a32aae1951df8dd034dd15f36a36ab25895/tools/ci/README.md)统一维护。分支 push 会排队真实 Unity job，PR 托管契约检查不能代替 Unity；没有 runner 时不会计为 Unity 通过。每轮结束后注销 runner，不安装服务、不上传 Unity 授权。
 
