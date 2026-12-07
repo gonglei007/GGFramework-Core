@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.4.0-preview.2] - 2026-12-07
+
+- 新增 `GenerationScope` 和 `GenerationToken`。页面或关卡切换时可失效旧代次，迟到的异步结果在提交前可判断是否仍属于当前页面。
+- 保留资源缓存和请求准入预览 API。Demo 使用新代次令牌演示实际资源加载的迟到回调。
+
 ## [0.4.0-preview.1] - 2026-11-20
 
 - 新增纯托管 `BudgetedResourceCache<TKey, TValue>`：加权 LRU、使用范围保护、显式 trim / clear、清理错误聚合与释放回调重入保护。

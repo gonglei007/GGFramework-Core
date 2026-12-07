@@ -1,8 +1,8 @@
 {
   "name": "com.gonglei.ggframework.core",
-  "version": "0.4.0-preview.1",
+  "version": "0.4.0-preview.2",
   "displayName": "GGFramework Core",
-  "description": "GGFramework 各模块共享基础类的单一源：单例、协程与任务、对象池、状态机、事件总线、主线程派发、平台路径和通用工具；v0.4.0-preview.1 增补加权资源缓存与键控请求准入队列。零第三方依赖，作为独立 UPM 包维护。",
+  "description": "GGFramework 各模块共享的 Unity 基础包，包含任务、协程、对象池、状态机、事件总线、代次令牌、资源缓存与请求准入。零第三方依赖。",
   "unity": "2021.3",
   "author": {
     "name": "gonglei007"
