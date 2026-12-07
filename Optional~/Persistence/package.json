@@ -1,0 +1,10 @@
+{
+  "name": "com.gonglei.ggframework.core.persistence",
+  "version": "0.1.0-preview.1",
+  "displayName": "GGFramework Core Persistence",
+  "description": "Optional raw text compare-and-swap file storage. Caller owns paths, identity, serialization and recovery policy.",
+  "unity": "2021.3",
+  "author": {
+    "name": "gonglei007"
+  }
+}

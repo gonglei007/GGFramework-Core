@@ -188,3 +188,7 @@ dotnet run --project "Tests~/ResourceContracts/ResourceContracts.csproj" --confi
 本仓契约：[ci/unity-regression.json](ci/unity-regression.json)。预览版 Unity EditMode 至少 104 项；自动生成包外的独立宿主。Demo 使用其 manifest 固定的 Core 预览标签，不随 CI 工具升级。
 
 共享执行器按 [Demo `6fba3a3`](https://github.com/gonglei007/GGFramework-Demo/tree/6fba3a32aae1951df8dd034dd15f36a36ab25895/tools/ci) 固定复用，保持本模块运行时依赖不变。[本地命令、一次性 Windows runner、触发规则、artifact 与边界](https://github.com/gonglei007/GGFramework-Demo/blob/6fba3a32aae1951df8dd034dd15f36a36ab25895/tools/ci/README.md)统一维护。分支 push 会排队真实 Unity job，PR 托管契约检查不能代替 Unity；没有 runner 时不会计为 Unity 通过。每轮结束后注销 runner，不安装服务、不上传 Unity 授权。
+
+## 可选原始文本持久化预览
+
+[Persistence](Optional~/Persistence/README.md) 提供原始文本的比较并交换、写入互斥和上一版文件备份。在 Unity Package Manager 中单独添加 `Optional~/Persistence/package.json`。
