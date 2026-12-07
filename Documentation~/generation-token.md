@@ -4,6 +4,24 @@
 同一代次可以发起多个任务。`Advance()` 进入新代次并立即使旧快照失效。`Dispose()` 永久失效整个作用域。
 默认构造的 `GenerationToken` 无效，释放后的作用域不能再次捕获或推进。
 
+下面以切页后旧结果晚到为例。新旧结果都在主线程检查各自的令牌。
+
+```mermaid
+sequenceDiagram
+    participant UI as 主线程与页面
+    participant Scope as GenerationScope
+    participant Loader as 异步加载
+    UI->>Scope: Capture() 取得旧页令牌
+    UI->>Loader: 发起旧页加载
+    UI->>Scope: 切页并调用 Advance()
+    Scope-->>UI: 返回新页令牌，旧页令牌失效
+    UI->>Loader: 发起新页加载
+    Loader-->>UI: 新页结果回到主线程
+    UI->>UI: 新令牌有效，更新新页
+    Loader-->>UI: 旧页结果随后回到主线程
+    UI->>UI: 旧令牌失效，跳过页面更新
+```
+
 ```csharp
 using GGFramework.Core;
 

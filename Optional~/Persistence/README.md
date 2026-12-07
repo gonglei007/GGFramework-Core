@@ -26,6 +26,19 @@ The constructor resolves relative paths against the current directory. `Read()` 
 
 Writers that use this API coordinate through the exclusive `.writer` sidecar. The writer stages the new value in `.tmp`, then moves it into place on the first write or replaces the destination and keeps the previous bytes in `.backup`. I/O errors during the update, including failure to acquire the gate, propagate to the caller. A failure after staging can leave the temporary file available for diagnosis, and later attempts can overwrite it. The caller owns serialization, storage location, conflict or retry policy and backup recovery. Keep the sidecar names reserved for the package and validate the target filesystem when deploying.
 
+With a freshly created save, two writers can read the same text. The first
+replacement retains the previous file. The second writer's stale comparison
+leaves both files as they were after the first replacement.
+
+```mermaid
+flowchart TD
+    Initial["After initial creation<br/>Current: coins=10<br/>Backup: absent"]
+    First["After A writes coins=20<br/>Current: coins=20<br/>Backup: coins=10"]
+    Stale["After B receives false<br/>Current: coins=20<br/>Backup: coins=10"]
+    Initial -->|"A expects coins=10 and writes coins=20"| First
+    First -->|"B still expects coins=10 and tries coins=99"| Stale
+```
+
 ## Run tests
 
 Install Unity Test Framework, add `com.gonglei.ggframework.core.persistence` to the project's `Packages/manifest.json` top-level `testables` array and run the **Edit Mode** tests from `GGFramework.Core.Persistence.Tests`. The tests use temporary files and cover legacy backup bytes, exclusive locking, stale values, failed writes and retry.
