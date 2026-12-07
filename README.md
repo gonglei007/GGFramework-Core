@@ -192,3 +192,7 @@ dotnet run --project "Tests~/ResourceContracts/ResourceContracts.csproj" --confi
 ## 可选原始文本持久化预览
 
 [Persistence](Optional~/Persistence/README.md) 提供原始文本的比较并交换、写入互斥和上一版文件备份。在 Unity Package Manager 中单独添加 `Optional~/Persistence/package.json`。
+
+## 可选 Unity 音源归属预览
+
+[Audio](Optional~/Audio/README.md) 提供实例级音效声部、音乐暂停续播、临时音频所有权和 PCM WAV 编解码。在 Unity Package Manager 中单独添加 `Optional~/Audio/package.json`。
