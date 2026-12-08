@@ -2,7 +2,7 @@
 
 这两个基础类位于 `GGFramework.Core` 命名空间，不依赖 Unity 或第三方库，也不替代 GGResource 的 AssetBundle / Simulation 后端。它们负责内存权重与请求所有权；路径解析、加载、释放 Unity 对象、取消 I/O 和绑定界面都由宿主完成。
 
-当前稳定标签仍为 `v0.3.0`。预览能力已发布为 `v0.4.0-preview.1`，UPM 地址为 `https://github.com/gonglei007/GGFramework-Core.git#v0.4.0-preview.1`；Demo 使用该固定标签。保留 `packages-lock.json` 中解析的完整提交 SHA；开发源码可临时使用本地路径。不要仅凭包版本号推断测试结果或让生产工程跟随浮动 `main`。
+当前稳定标签仍为 `v0.3.0`。预览能力已发布为 `v0.4.0-preview.1`，UPM 地址为 `https://github.com/gonglei007/GGFramework-Core.git#v0.4.0-preview.1`。当前 Demo 固定到包含这些功能的 [`v0.4.0-preview.2`](https://github.com/gonglei007/GGFramework-Core/tree/v0.4.0-preview.2)。保留 `packages-lock.json` 中解析的完整提交 SHA；开发源码可临时使用本地路径。不要仅凭包版本号推断测试结果或让生产工程跟随浮动 `main`。
 
 ## 线程与生命周期
 
