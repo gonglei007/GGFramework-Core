@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.4.0-preview.3] - 2026-12-09
+
+- 新增 `GZipText`，以 .NET `GZipStream` 编解码 UTF-8 字符串，并支持读取旧网络协议的 Base64 GZip 数据。
+
 ## [0.4.0-preview.2] - 2026-12-07
 
 - 新增 `GenerationScope` 和 `GenerationToken`。页面或关卡切换时可失效旧代次，迟到的异步结果在提交前可判断是否仍属于当前页面。

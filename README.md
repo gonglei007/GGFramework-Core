@@ -64,7 +64,7 @@ public sealed class CoreHello : MonoBehaviour
 | `CoroutineUtil` | 全局 | 四仓库一致 | 协程封装，依赖 `Singleton<CoroutineUtil>` |
 | `TaskSystem` / `GTask` | `GGFramework.GGTask` | GGNetwork 版 | 线程/任务管理 |
 
-**不纳入 Core**（含第三方耦合；Phase 3 已定案：改为「副本对齐」而非拆为可选子程序集，详见 `GGFramework-Docs` 的 ADR-0003）：`GameDebugger`（耦合 CodeStage.AdvancedFPSCounter）、`ZipUtil`（耦合 SharpZipLib）、`UIAdaptor`/`LogAdaptor`（命名空间专属 + SimpleJson 依赖）。这些副本仍留在各消费方仓库，通过消除无意义漂移 + 修复 P0 缺陷来对齐，并保留有意的行为分叉（如 Demo 版 `GameDebugger` 不自动挂 FPS 计数器 / 不注册全局日志回调）。
+**不纳入 Core**（含第三方耦合；Phase 3 已定案：改为「副本对齐」而非拆为可选子程序集，详见 `GGFramework-Docs` 的 ADR-0003）：`GameDebugger`（耦合 CodeStage.AdvancedFPSCounter）、旧 ZIP 归档接口（耦合 SharpZipLib）、`UIAdaptor`/`LogAdaptor`（命名空间专属 + SimpleJson 依赖）。这些副本仍留在各消费方仓库，通过消除无意义漂移 + 修复 P0 缺陷来对齐，并保留有意的行为分叉（如 Demo 版 `GameDebugger` 不自动挂 FPS 计数器 / 不注册全局日志回调）。
 
 ## v0.2.0 增补：对象池 / 状态机 / 事件总线
 
@@ -170,6 +170,15 @@ dotnet run --project "Tests~/ResourceContracts/ResourceContracts.csproj" --confi
 任务系统现在会在宿主销毁时退出后台队列循环，`Init` 重复调用不会创建多个队列泵；队列忙时短暂休眠，避免空转。超时的任务可以继续结束，系统不会对仍在运行的 Task 调用 `Dispose`。`GTask` 在启动线程前登记完成回调，修复快速任务丢失回调的竞态。超时只允许队列继续推进，不会强制取消工作函数；工作函数应自行处理取消或终止。
 
 > **Phase 2 关键约束**：`Singleton`/`CoroutineUtil` 位于全局命名空间。消费方一旦引用 Core，又同时保留本地 `Assembly-CSharp` 中的同名副本，会触发类型二义性编译错误。因此"引用 Core"必须与"删除本地副本"同批完成，不能分步。
+
+## 0.4.0-preview.3：GZip 文本编解码
+
+`GGFramework.Core.GZipText` 使用 .NET `GZipStream` 处理 UTF-8 文本。`Compress` 返回 GZip 字节，`Decompress` 读取 GZip 字节，`DecompressBase64` 读取旧网络协议使用的 Base64 GZip 字符串。
+
+```csharp
+byte[] payload = GGFramework.Core.GZipText.Compress("你好");
+string text = GGFramework.Core.GZipText.Decompress(payload);
+```
 
 ## 0.4.0-preview.2：代次令牌
 

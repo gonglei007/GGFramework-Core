@@ -1,6 +1,6 @@
 {
   "name": "com.gonglei.ggframework.core",
-  "version": "0.4.0-preview.2",
+  "version": "0.4.0-preview.3",
   "displayName": "GGFramework Core",
   "description": "GGFramework 各模块共享的 Unity 基础包，包含任务、协程、对象池、状态机、事件总线、代次令牌、资源缓存与请求准入。零第三方依赖。",
   "unity": "2021.3",
@@ -20,6 +20,7 @@
     "persistentpath",
     "format",
     "netutil",
+    "gzip",
     "resource-cache",
     "resource-queue"
   ]
