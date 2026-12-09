@@ -12,7 +12,7 @@ GGFramework 的共享基础库，以独立 UPM 包维护单例、协程与任务
 
 ## 模块关系
 
-Core 是五个 Unity 工程共同引用的基础层。各工程按自己的 manifest 固定版本；当前稳定发布为 **v0.3.0**，Demo 体验使用预览标签 **v0.4.0-preview.2**，其他模块的实际锁定版本见对应模块的 README。模块业务代码和第三方适配实现由各自仓库维护。
+Core 是五个 Unity 工程共同引用的基础层。各工程按自己的 manifest 固定版本；当前稳定发布为 **v0.3.0**，Demo 体验使用预览标签 **v0.4.0-preview.3**，其他模块的实际锁定版本见对应模块的 README。模块业务代码和第三方适配实现由各自仓库维护。
 
 完整依赖图、工程锁定版本和源码副本边界由[架构文档中心](https://github.com/gonglei007/GGFramework-Docs#模块关系)统一维护。
 
@@ -21,7 +21,8 @@ Core 是五个 Unity 工程共同引用的基础层。各工程按自己的 mani
 | 要体验的功能 | 版本 | 下一步 |
 | --- | --- | --- |
 | 事件总线、对象池、状态机、协程与主线程派发 | 稳定版 `v0.3.0` | 按下方示例发布一个事件，在 Console 查看结果。 |
-| 缓存、请求队列与代次令牌 | Demo 固定的 `v0.4.0-preview.2` | [缓存与队列 API](Documentation~/resource-management.md) · [代次令牌 API](Documentation~/generation-token.md) · [运行测试](#运行测试) |
+| 缓存、请求队列与代次令牌 | Demo 固定的 `v0.4.0-preview.3` | [缓存与队列 API](Documentation~/resource-management.md) · [代次令牌 API](Documentation~/generation-token.md) · [运行测试](#运行测试) |
+| 旧网络 UTF-8 GZip 文本 | `v0.4.0-preview.3` | [GZip API](#040-preview3gzip-文本编解码) |
 | 音频声部与存档文件 | 可选 UPM 子包 | [Audio 安装与测试](Optional~/Audio/README.md) · [Persistence 安装与测试](Optional~/Persistence/README.md) · [Demo 操作](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/optional-core-showcase.md) |
 
 1. 安装 Git，并确保 Unity Hub 启动的编辑器能找到 Git。Core 包声明最低 Unity **2021.3**，统一体验工程使用 **6000.3.13f1**。
@@ -64,7 +65,7 @@ public sealed class CoreHello : MonoBehaviour
 | `CoroutineUtil` | 全局 | 四仓库一致 | 协程封装，依赖 `Singleton<CoroutineUtil>` |
 | `TaskSystem` / `GTask` | `GGFramework.GGTask` | GGNetwork 版 | 线程/任务管理 |
 
-**不纳入 Core**（含第三方耦合；Phase 3 已定案：改为「副本对齐」而非拆为可选子程序集，详见 `GGFramework-Docs` 的 ADR-0003）：`GameDebugger`（耦合 CodeStage.AdvancedFPSCounter）、旧 ZIP 归档接口（耦合 SharpZipLib）、`UIAdaptor`/`LogAdaptor`（命名空间专属 + SimpleJson 依赖）。这些副本仍留在各消费方仓库，通过消除无意义漂移 + 修复 P0 缺陷来对齐，并保留有意的行为分叉（如 Demo 版 `GameDebugger` 不自动挂 FPS 计数器 / 不注册全局日志回调）。
+**不纳入 Core**（含第三方耦合；Phase 3 已定案：改为「副本对齐」而非拆为可选子程序集，详见 `GGFramework-Docs` 的 ADR-0003）：`GameDebugger`（耦合 CodeStage.AdvancedFPSCounter）、旧 ZIP 归档接口（耦合 SharpZipLib）、`UIAdaptor`/`LogAdaptor`（命名空间专属 + SimpleJson 依赖）。日志和第三方集成由宿主管理。GGNetwork 与 GGUI 使用 Unity 日志，Demo 的旧 `GameDebugger` 继续服务 Prefab 和 Lua。纯 UTF-8 GZip 文本由 Core 的 `GZipText` 提供。
 
 ## v0.2.0 增补：对象池 / 状态机 / 事件总线
 
@@ -90,7 +91,7 @@ public sealed class CoreHello : MonoBehaviour
 | `FormatUtil` | `Runtime/FormatUtil.cs` | 通用格式化/编码纯函数：`DataSize`（字节→"1.5 MB"）、`UnixTimestampMs`、`Md5Hex`（小写 32 位十六进制） |
 | `NetUtil` | `Runtime/NetUtil.cs` | 通用网络纯函数：`HostFromUrl`、`ResolveHostAddress`（带超时的同步 DNS）、`Sign`（查询参数按 key 排序后 MD5 签名）；已剔除原版的 MonoBehaviour 基类、SimpleJson 依赖与业务/编辑器专属方法 |
 
-> v0.3.0 新增上述基础设施，并包含下文的任务系统兼容性修复，保留既有公开 API。已发布稳定标签 `v0.3.0`；Demo 体验现固定到 `v0.4.0-preview.2`，锁定旧版本的其他消费方不受影响。完整变更见 [CHANGELOG](CHANGELOG.md)。
+> v0.3.0 新增上述基础设施，并包含下文的任务系统兼容性修复，保留既有公开 API。已发布稳定标签 `v0.3.0`；Demo 体验现固定到 `v0.4.0-preview.3`，锁定旧版本的其他消费方不受影响。完整变更见 [CHANGELOG](CHANGELOG.md)。
 
 ## 目录结构
 
@@ -134,7 +135,7 @@ GGFramework-Core/            (仓库根即包根)
 
 本包为**独立仓库**（`GGFramework-Core`），仓库根即 UPM 包根，与任何消费方工程解耦，是纯加法、可逆的"安全基础层"。
 
-消费方经 UPM git URL 引用（仓库根即包根，无需 `?path=`）。Demo 固定使用预览标签 **v0.4.0-preview.2**；开发者只需安装 Git 并克隆 Demo，Unity Package Manager 会自动获取 Core，无需同级检出本仓库。其他模块维持各自 manifest 中的版本声明。
+消费方经 UPM git URL 引用（仓库根即包根，无需 `?path=`）。Demo 固定使用预览标签 **v0.4.0-preview.3**；开发者只需安装 Git 并克隆 Demo，Unity Package Manager 会自动获取 Core，无需同级检出本仓库。其他模块维持各自 manifest 中的版本声明。
 
 ```json
 "com.gonglei.ggframework.core": "https://github.com/gonglei007/GGFramework-Core.git#v0.3.0"
@@ -153,7 +154,7 @@ GGFramework-Core/            (仓库根即包根)
 }
 ```
 
-随后在 Test Runner 窗口或用命令行 `-runTests -testPlatform EditMode` 运行包测试。`v0.4.0-preview.2` 新增 6 个代次令牌用例，合计 110 个包测试。使用 Demo 的固定标签可验证实际消费版本。
+随后在 Test Runner 窗口或用命令行 `-runTests -testPlatform EditMode` 运行包测试。`v0.4.0-preview.3` 包含 115 项 EditMode 测试，覆盖代次令牌和 GZip 文本编解码。使用 Demo 的固定标签可验证实际消费版本。
 
 Demo 已启用 `testables`，可直接用它运行固定预览版本的包测试。需要修改 Core 源码时，开发者可以自行将依赖临时改为本地路径；对于 `GGFramework/<消费仓库>/<Unity工程>/Packages/manifest.json` 的同级仓库布局，该路径为 `file:../../../GGFramework-Core`（Unity 从 `Packages` 目录解析），默认发布配置不使用本地路径。
 
