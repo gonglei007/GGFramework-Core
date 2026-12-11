@@ -25,7 +25,7 @@ Core 是五个 Unity 工程共同引用的基础层。各工程按自己的 mani
 | 旧网络 UTF-8 GZip 文本 | `v0.4.0-preview.3` | [GZip API](#040-preview3gzip-文本编解码) |
 | 音频声部与存档文件 | 可选 UPM 子包 | [Audio 安装与测试](Optional~/Audio/README.md) · [Persistence 安装与测试](Optional~/Persistence/README.md) · [Demo 操作](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/optional-core-showcase.md) |
 
-1. 安装 Git，并确保 Unity Hub 启动的编辑器能找到 Git。Core 包声明最低 Unity **2021.3**，统一体验工程使用 **6000.3.13f1**。
+1. 安装 Git，并确保 Unity Hub 启动的编辑器能找到 Git。Core 包声明最低 Unity **2021.3**，统一体验工程使用 **6000.7.0f1**。
 2. 将下列依赖条目合并到现有 Unity 工程的 `Packages/manifest.json`，等待 Package Manager 完成解析：
 
 ```json
