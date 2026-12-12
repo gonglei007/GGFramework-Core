@@ -49,3 +49,5 @@ page.Advance();
 
 捕获、推进、释放和查询可跨线程调用。`IsCurrent` 是读取时的判断，和后续 UI 写入不会合并成一个原子操作。
 在 Unity 应把检查和状态写入放在同一个主线程回调中，并在该线程推进页面代次。
+
+客户端启动也可用同一机制。GGClient 的 `StartupFlow` 在取消时先推进 Core 代次，再通知当前阶段取消。阶段发布异步结果前检查 `StartupContext.IsCurrent`，以免旧尝试影响新一次启动。[GGClient 启动流程](https://github.com/gonglei007/GGFramework-GGClient) · [Demo 取消与重试体验](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md)
