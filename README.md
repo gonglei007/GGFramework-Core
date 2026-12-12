@@ -203,12 +203,12 @@ string text = GGFramework.Core.GZipText.Decompress(payload);
 
 Unity 回归在包外生成独立宿主，测试门槛以本仓[回归契约](ci/unity-regression.json)为准。Demo 测试使用其 [manifest](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Packages/manifest.json) 固定的 Core 预览标签。
 
-共享执行器按 [Demo `6fba3a3`](https://github.com/gonglei007/GGFramework-Demo/tree/6fba3a32aae1951df8dd034dd15f36a36ab25895/tools/ci) 固定复用，保持本模块运行时依赖不变。[本地命令、一次性 Windows runner、触发规则、artifact 与边界](https://github.com/gonglei007/GGFramework-Demo/blob/6fba3a32aae1951df8dd034dd15f36a36ab25895/tools/ci/README.md)统一维护。分支 push 会排队真实 Unity job，PR 托管契约检查不能代替 Unity；没有 runner 时不会计为 Unity 通过。每轮结束后注销 runner，不安装服务、不上传 Unity 授权。
+共享执行器按 [Demo `285e4c5`](https://github.com/gonglei007/GGFramework-Demo/tree/285e4c50eb0d8df8690527396999ea7cc7ee8d45/tools/ci) 固定复用，保持本模块运行时依赖不变。[本地命令、一次性 Windows runner、触发规则、artifact 与边界](https://github.com/gonglei007/GGFramework-Demo/blob/285e4c50eb0d8df8690527396999ea7cc7ee8d45/tools/ci/README.md)统一维护。分支 push 会排队真实 Unity job，PR 托管契约检查不能代替 Unity；没有 runner 时不会计为 Unity 通过。每轮结束后注销 runner，不安装服务、不上传 Unity 授权。
 
 ## 可选原始文本持久化预览
 
-[Persistence](Optional~/Persistence/README.md) 提供原始文本的比较并交换、写入互斥和上一版文件备份。在 Unity Package Manager 中单独添加 `Optional~/Persistence/package.json`。
+[Persistence](Optional~/Persistence/README.md) 提供原始文本的比较并交换、写入互斥和上一版文件备份。在 Unity Package Manager 中单独添加 `Optional~/Persistence/package.json`。 [历史文件契约与游戏验收](Optional~/Persistence/validation-20261120.md)
 
 ## 可选 Unity 音源归属预览
 
-[Audio](Optional~/Audio/README.md) 提供实例级音效声部、音乐暂停续播、临时音频所有权和 PCM WAV 编解码。在 Unity Package Manager 中单独添加 `Optional~/Audio/package.json`。
+[Audio](Optional~/Audio/README.md) 提供实例级音效声部、音乐暂停续播、临时音频所有权和 PCM WAV 编解码。在 Unity Package Manager 中单独添加 `Optional~/Audio/package.json`。 [历史 Windows 验收](Optional~/AudioValidation-20261120.md) · [Android 开发包验收](Optional~/AudioAndroidValidation-20261120.md) · [Android 发布配置验收](Optional~/AudioReleaseValidation-20261120.md)
