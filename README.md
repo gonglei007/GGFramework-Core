@@ -205,7 +205,9 @@ Unity 回归在包外生成独立宿主，测试门槛以本仓[回归契约](ci
 
 共享执行器按 [Demo `285e4c5`](https://github.com/gonglei007/GGFramework-Demo/tree/285e4c50eb0d8df8690527396999ea7cc7ee8d45/tools/ci) 固定复用，保持本模块运行时依赖不变。[本地命令、一次性 Windows runner、触发规则、artifact 与边界](https://github.com/gonglei007/GGFramework-Demo/blob/285e4c50eb0d8df8690527396999ea7cc7ee8d45/tools/ci/README.md)统一维护。分支 push 会排队真实 Unity job，PR 托管契约检查不能代替 Unity；没有 runner 时不会计为 Unity 通过。每轮结束后注销 runner，不安装服务、不上传 Unity 授权。
 
-## 可选原始文本持久化预览
+## 可选持久化与安全存储
+
+[SecureStorage](Optional~/SecureStorage/README.md) 提供平台密钥、加密文件和中断后继续的旧档迁移。Persistence 也支持账号目录、存档继承与待处理操作。
 
 [Persistence](Optional~/Persistence/README.md) 提供原始文本的比较并交换、写入互斥和上一版文件备份。在 Unity Package Manager 中单独添加 `Optional~/Persistence/package.json`。 [历史文件契约与游戏验收](Optional~/Persistence/validation-20261120.md)
 

@@ -46,3 +46,15 @@ Install Unity Test Framework, add `com.gonglei.ggframework.core.persistence` to 
 All 16 Edit Mode tests in this package passed on Windows in Unity 2021.3.45f1 and Unity 6000.3.13f1.
 
 The [November 2026 validation record](validation-20261120.md) describes an earlier archived build, including game and emulator coverage.
+
+## Profiles and pending operations (0.1.0-preview.2)
+
+ITextStore.Write rejects stale values. CompareExchangeTextFile retains its existing bool API.
+ProfilePaths hashes the caller-provided identity and accepts individual slot file names.
+ProfileClaim reserves an unbound record under an exclusive gate before copying and leaves
+the original in place. The host provides storage, authorization and the inheritance decision.
+
+PendingOperation<T> persists one snapshot through Begin, Update and Finish. Supply a decoder
+that creates fresh objects and an encoder that preserves all necessary request fields.
+Treat Pending as immutable. Verify ownership, service, product and response in the adapter
+before use. Resume with the original ID. Never infer fulfillment from local state.

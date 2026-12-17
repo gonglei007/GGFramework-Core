@@ -1,0 +1,16 @@
+{
+  "name": "GGFramework.Core.SecureStorage.Tests",
+  "references": [
+    "GGFramework.Core.SecureStorage.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ]
+}

@@ -4,11 +4,16 @@ using System.IO;
 namespace GGFramework.Core.Persistence
 {
     /// <summary>Raw text CAS for cooperating writers using an exclusive sidecar gate.</summary>
-    public sealed class CompareExchangeTextFile
+    public sealed class CompareExchangeTextFile : ITextStore
     {
         readonly string path;
         public CompareExchangeTextFile(string path) { this.path = Path.GetFullPath(path); }
         public string Read() => File.Exists(path) ? File.ReadAllText(path) : null;
+
+        public void Write(string expected, string value)
+        {
+            if (!CompareExchange(expected, value)) throw new IOException("Save conflict; reload before continuing.");
+        }
 
         /// <summary>False means a stale expected value; I/O failures propagate without fallback overwrite.</summary>
         public bool CompareExchange(string expected, string value)
