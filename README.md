@@ -2,7 +2,9 @@
 
 GGFramework 的共享基础库，以独立 UPM 包维护单例、协程与任务、对象池、状态机、事件总线、主线程派发及通用工具；零第三方依赖。
 
-[![Unity 2021.3+](https://img.shields.io/badge/Unity-2021.3%2B-222222?logo=unity)](https://github.com/gonglei007/GGFramework-Core/blob/v0.3.0/package.json) [![Core stable v0.3.0](https://img.shields.io/badge/Core_stable-v0.3.0-2563eb)](https://github.com/gonglei007/GGFramework-Core/tree/v0.3.0) [![Branch main](https://img.shields.io/badge/Branch-main-64748b)](https://github.com/gonglei007/GGFramework-Core/tree/main)
+[![Unity 2021.3+](https://img.shields.io/badge/Unity-2021.3%2B-222222?logo=unity)](https://github.com/gonglei007/GGFramework-Core/blob/v0.3.0/package.json) [![Core v0.3.0](https://img.shields.io/badge/Core-v0.3.0-15803d)](https://github.com/gonglei007/GGFramework-Core/tree/v0.3.0) [![Core v0.4.0-preview.3](https://img.shields.io/badge/Core-v0.4.0--preview.3-2563eb)](https://github.com/gonglei007/GGFramework-Core/tree/v0.4.0-preview.3)
+
+**[发布状态](https://github.com/gonglei007/GGFramework-Docs/blob/main/roadmap/package-status.md#core)**　主包稳定版为 `v0.3.0`，Demo 使用预览版。`1.0.0` 候选待放行，Audio、Persistence 和 SecureStorage 单独评估。
 
 ## 项目导航
 
