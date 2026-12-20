@@ -4,11 +4,11 @@ GGFramework 的共享基础库，以独立 UPM 包维护单例、协程与任务
 
 [![Unity 2021.3+](https://img.shields.io/badge/Unity-2021.3%2B-222222?logo=unity)](https://github.com/gonglei007/GGFramework-Core/blob/v0.3.0/package.json) [![Core v0.3.0](https://img.shields.io/badge/Core-v0.3.0-15803d)](https://github.com/gonglei007/GGFramework-Core/tree/v0.3.0) [![Core v0.4.0-preview.3](https://img.shields.io/badge/Core-v0.4.0--preview.3-2563eb)](https://github.com/gonglei007/GGFramework-Core/tree/v0.4.0-preview.3)
 
-**[发布状态](https://github.com/gonglei007/GGFramework-Docs/blob/main/roadmap/package-status.md#core)**　主包稳定版为 `v0.3.0`，Demo 使用预览版。`1.0.0` 候选待放行，Persistence 和 SecureStorage 单独评估。音频已迁到独立仓库。
+**[发布状态](https://github.com/gonglei007/GGFramework-Docs/blob/main/roadmap/package-status.md#core)**　主包稳定版为 `v0.3.0`，Demo 使用预览版。`1.0.0` 候选待放行，存档与安全存储已迁至 GGData，音频由 GGAudio 独立维护。
 
 ## 项目导航
 
-[Demo 体验](https://github.com/gonglei007/GGFramework-Demo) · [架构文档](https://github.com/gonglei007/GGFramework-Docs) · **Core** · [GGAudio](https://github.com/gonglei007/GGFramework-GGAudio#快速开始) · [GGResource](https://github.com/gonglei007/GGFramework-GGResource) · [GGNetwork](https://github.com/gonglei007/GGFramework-GGNetwork) · [GGUI](https://github.com/gonglei007/GGFramework-GGUI) · [GGUser](https://github.com/gonglei007/GGFramework-GGUser)
+[Demo 体验](https://github.com/gonglei007/GGFramework-Demo) · [架构文档](https://github.com/gonglei007/GGFramework-Docs) · **Core** · [GGData](https://github.com/gonglei007/GGFramework-GGData#快速开始) · [GGAudio](https://github.com/gonglei007/GGFramework-GGAudio#快速开始) · [GGResource](https://github.com/gonglei007/GGFramework-GGResource) · [GGNetwork](https://github.com/gonglei007/GGFramework-GGNetwork) · [GGUI](https://github.com/gonglei007/GGFramework-GGUI) · [GGUser](https://github.com/gonglei007/GGFramework-GGUser)
 
 > **先体验整体框架**：[打开独立 Demo](https://github.com/gonglei007/GGFramework-Demo#快速开始)，体验资源、HTTP、UI、用户 SDK 与 Lua 的集成流程。[操作指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md) · [验收记录](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-verification.md)。
 
@@ -25,7 +25,7 @@ Core 是五个 Unity 工程共同引用的基础层。各工程按自己的 mani
 | 事件总线、对象池、状态机、协程与主线程派发 | 稳定版 `v0.3.0` | 按下方示例发布一个事件，在 Console 查看结果。 |
 | 缓存、请求队列与代次令牌 | Demo 固定的 `v0.4.0-preview.3` | [缓存与队列 API](Documentation~/resource-management.md) · [代次令牌 API](Documentation~/generation-token.md) · [运行测试](#运行测试) |
 | 旧网络 UTF-8 GZip 文本 | `v0.4.0-preview.3` | [GZip API](#040-preview3gzip-文本编解码) |
-| 音频声部与存档文件 | 独立 GGAudio 与可选 Persistence | [音频安装与测试](https://github.com/gonglei007/GGFramework-GGAudio#快速开始) · [Persistence 安装与测试](Optional~/Persistence/README.md) · [Demo 操作](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/optional-core-showcase.md) |
+| 音频声部与存档文件 | GGAudio 和 GGData Persistence | [音频安装与测试](https://github.com/gonglei007/GGFramework-GGAudio#快速开始) · [Persistence 安装与测试](https://github.com/gonglei007/GGFramework-GGData#快速开始) · [Demo 操作](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/optional-core-showcase.md) |
 
 1. 安装 Git，并确保 Unity Hub 启动的编辑器能找到 Git。Core 包声明最低 Unity **2021.3**，统一体验工程使用 **6000.7.0f1**。
 2. 将下列依赖条目合并到现有 Unity 工程的 `Packages/manifest.json`，等待 Package Manager 完成解析：
@@ -210,9 +210,11 @@ Unity 回归在包外生成独立宿主，测试门槛以本仓[回归契约](ci
 
 ## 可选持久化与安全存储
 
-[SecureStorage](Optional~/SecureStorage/README.md) 提供平台密钥、加密文件和中断后继续的旧档迁移。Persistence 也支持账号目录、存档继承与待处理操作。
+[GGData Persistence](https://github.com/gonglei007/GGFramework-GGData/releases/tag/persistence-v0.1.0-preview.2) 负责写入冲突、上一版备份、账号目录和待处理操作。[SecureStorage](https://github.com/gonglei007/GGFramework-GGData/tree/612b956ad348851c8afccf3b1899fc3fa4f208ae/SecureStorage) 在其上提供可选的平台密钥和旧档迁移，尚未独立发布。两包均可脱离 Core 使用。
 
-[Persistence](Optional~/Persistence/README.md) 提供原始文本的比较并交换、写入互斥和上一版文件备份。在 Unity Package Manager 中单独添加 `Optional~/Persistence/package.json`。 [历史文件契约与游戏验收](Optional~/Persistence/validation-20261120.md)
+Core 保留 `PersistentPathResolver`，由宿主决定存档根目录。配置表与游戏存档能力归入 [GGData 后续迭代](https://github.com/gonglei007/GGFramework-Docs/blob/main/roadmap/feature-iterations.md#i2-配置驱动)，不增加 Core 运行时依赖。
+
+[Persistence 迁移与回退](Optional~/Persistence/README.md) · [SecureStorage 迁移说明](Optional~/SecureStorage/README.md) · [历史文件契约与游戏验收](https://github.com/gonglei007/GGFramework-GGData/blob/612b956ad348851c8afccf3b1899fc3fa4f208ae/Persistence/validation-20261120.md)
 
 <a id="可选-unity-音源归属预览"></a>
 
